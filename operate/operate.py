@@ -109,6 +109,12 @@ def main(model, terminal_prompt, voice_mode=False, verbose_mode=False):
                 get_next_action(model, messages, objective, session_id)
             )
 
+            if not operations:
+                print(
+                    f"{ANSI_GREEN}[Self-Operating Computer]{ANSI_RED}[Error] -> The model returned an empty operation list.{ANSI_RESET}"
+                )
+                break
+
             stop = operate(operations)
             if stop:
                 break
